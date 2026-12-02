@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Proceso finalizado · SelfPass{% endblock %}
+{% block content %}
+<div class="flow-page">
+  <section class="panel success-panel"><span class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span><div class="eyebrow" style="justify-content:center">PROCESO FINALIZADO</div><h1>¡Todo listo!</h1><p>Si completaste correctamente el formulario, tu contraseña de laboratorio fue actualizada. Esta demostración no modifica cuentas reales.</p><a href="{% url 'home' %}" class="button-primary">Volver al inicio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></section>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Código vencido · SelfPass{% endblock %}
+{% block content %}
+<div class="flow-page"><section class="panel success-panel"><span class="success-icon" style="background:#f4efff;color:#6945da" aria-hidden="true">!</span><h1>Necesitamos comenzar de nuevo</h1><p>El código de verificación venció o alcanzó el límite de intentos. Puedes solicitar uno nuevo para una cuenta de prueba.</p><a class="button-primary" href="{% url 'home' %}">Solicitar otro código <span>→</span></a></section></div>
+{% endblock %}

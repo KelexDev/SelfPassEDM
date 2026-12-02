@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Verificar identidad · SelfPass{% endblock %}
+{% block content %}
+<div class="flow-page">
+  <a class="back-link" href="{% url 'home' %}">← Volver al inicio</a>
+  {% include 'partials/steps.html' %}
+  <header class="page-heading"><div class="eyebrow">SEGUNDO PASO</div><h1>Verifica tu identidad</h1><p>Antes de continuar, necesitamos comprobar que eres quien solicita el cambio.</p></header>
+  <section class="panel" aria-labelledby="verification-title">
+    <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><h2 id="verification-title">Código de verificación</h2><p>Ingresa los seis números para continuar</p></div></div>
+    <div class="notice" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10v.01"/></svg><span><strong>Laboratorio local:</strong> el código de demostración aparece en la terminal donde ejecutaste Django. No se envía por correo ni corresponde a Microsoft Authenticator.</span></div>
+    {% if invalid_code %}<div class="notice error-box" role="alert">El código no es válido. Revisa los números e inténtalo de nuevo. Intentos disponibles: {{ attempts_left }}.</div>{% endif %}
+    <form method="post" novalidate>{% csrf_token %}
+      <div class="field"><label for="{{ form.code.id_for_label }}">Código temporal</label>{{ form.code }}{{ form.code.errors }}</div>
+      <button type="submit" class="button-primary">Verificar código <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </form>
+  </section>
+  <p class="below">El código tiene una vigencia de 10 minutos y permite hasta 5 intentos. <a class="text-link" href="{% url 'home' %}">Empezar de nuevo</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Cambio no disponible · SelfPass{% endblock %}
+{% block content %}
+<div class="flow-page"><section class="panel success-panel"><span class="success-icon" style="background:#f4efff;color:#6945da" aria-hidden="true">i</span><h1>Ya cambiaste tu contraseña hoy</h1><p>Por política de seguridad, solo puedes cambiar tu contraseña una vez por día. Podrás hacerlo de nuevo a partir del <strong>{{ next_allowed|date:"j \d\e F \a \l\a\s g:i A" }}</strong>.</p><p>Si no puedes ingresar con tu contraseña actual, comunícate con soporte TI.</p><a class="button-primary" href="{% url 'access_help' %}">Ver centro de ayuda <span>→</span></a></section></div>
+{% endblock %}

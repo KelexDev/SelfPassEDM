@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Recuperar mi contraseña · SelfPass{% endblock %}
+{% block content %}
+<div class="landing">
+  <section class="landing-content" aria-labelledby="home-title">
+    <div class="eyebrow">GESTIÓN DE CONTRASEÑAS</div>
+    <h1 id="home-title">Recupera tu acceso,<br><em>de forma sencilla.</em></h1>
+    <p class="lead">¿No recuerdas tu contraseña? Escribe tu usuario y sigue los pasos para establecer una nueva, sin ingresar la anterior.</p>
+    <form method="post" novalidate>{% csrf_token %}
+      <div class="field"><label for="{{ form.username.id_for_label }}">Usuario corporativo</label>{{ form.username }}{{ form.username.errors }}</div>
+      <button type="submit" class="button-primary">Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </form>
+    <div class="bottom-note">¿Tu contraseña está vencida o necesitas ayuda? <a href="{% url 'access_help' %}" class="text-link">Consulta qué hacer</a>.</div>
+    <p class="demo-note">Entorno de pruebas: utiliza únicamente los usuarios ficticios. Aquí no se envían correos reales.</p>
+  </section>
+  <aside class="landing-aside" aria-label="Información del servicio">
+    <div class="aside-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3"/><rect x="4.5" y="10" width="15" height="12" rx="2.5"/><path d="m9 16 2 2 4-4"/></svg></div>
+    <div class="aside-copy"><div class="aside-kicker">TU CUENTA, MÁS CERCA DE TI</div><h2>Vuelve a entrar<br>con confianza.</h2><p>Un proceso guiado, claro y pensado para que puedas recuperar el acceso a tu cuenta.</p></div>
+    <div class="aside-foot"><span class="status-dot"></span> Proceso guiado en tres pasos</div>
+  </aside>
+</div>
+{% endblock %}

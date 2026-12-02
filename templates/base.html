@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fa">
+  <meta name="description" content="SelfPass: recuperación de contraseña en un entorno local de laboratorio.">
+  <title>{% block title %}SelfPass · Estudio de Moda{% endblock %}</title>
+  {% include 'partials/styles.html' %}
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="{% url 'home' %}" aria-label="SelfPass, volver al inicio">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="m10 16 1.5 1.5 3-3"/></svg></span>
+        <span class="brand-text">self<span>pass</span><small>ESTUDIO DE MODA</small></span>
+      </a>
+      <a class="header-help" href="{% url 'access_help' %}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.4 2.4 0 0 1 4.4 1.2c0 1.6-2.2 2-2.2 3.8"/><path d="M12 17h.01"/></svg>Centro de ayuda</a>
+    </header>
+    <main class="site-main" id="contenido">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer"><span>SelfPass · Gestión de contraseñas</span><span>Entorno local de laboratorio · Sin conexión al AD</span></footer>
+  </div>
+  <script>
+    document.querySelectorAll('[data-password-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        if (!input) return;
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        button.textContent = visible ? 'Ocultar' : 'Mostrar';
+        button.setAttribute('aria-pressed', String(visible));
+      });
+    });
+  </script>
+</body>
+</html>

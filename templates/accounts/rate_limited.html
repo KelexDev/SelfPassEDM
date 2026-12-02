@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Inténtalo más tarde · SelfPass{% endblock %}
+{% block content %}
+<div class="flow-page"><section class="panel success-panel"><span class="success-icon" style="background:#f4efff;color:#6945da" aria-hidden="true">i</span><h1>Inténtalo nuevamente más tarde</h1><p>Por seguridad, se limitó la cantidad de solicitudes. Espera 15 minutos antes de iniciar otro proceso.</p><a class="button-primary" href="{% url 'home' %}">Regresar al inicio <span>→</span></a></section></div>
+{% endblock %}

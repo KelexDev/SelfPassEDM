@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Ayuda de acceso · SelfPass{% endblock %}
+{% block content %}
+<div class="flow-page">
+  <a class="back-link" href="{% url 'home' %}">← Volver al inicio</a>
+  <header class="page-heading"><div class="eyebrow">CENTRO DE AYUDA</div><h1>¿Necesitas ayuda para ingresar?</h1><p>Encuentra la orientación adecuada según lo que está pasando con tu cuenta.</p></header>
+  <section class="help-grid" aria-label="Opciones de ayuda">
+    <article class="help-item"><span class="help-index">01</span><div><h2>Olvidaste tu contraseña</h2><p>Puedes iniciar una recuperación sin conocer la contraseña anterior. En esta versión, la verificación es ficticia y se realiza en la terminal del desarrollador.</p><a href="{% url 'home' %}">Iniciar recuperación →</a></div></article>
+    <article class="help-item"><span class="help-index">02</span><div><h2>Tu cuenta está bloqueada por intentos</h2><p>El bloqueo puede durar el tiempo configurado por la empresa. Cuando un servicio corporativo restablece la contraseña, también puede desbloquear la cuenta. Esta demostración no consulta ni desbloquea AD.</p></div></article>
+    <article class="help-item"><span class="help-index">03</span><div><h2>Tu contraseña venció</h2><p>Si la contraseña caducó, solicita ayuda al equipo de soporte TI siguiendo el procedimiento de EDM.</p></div></article>
+    <article class="help-item"><span class="help-index">04</span><div><h2>No puedes verificar tu identidad</h2><p>Si no tienes un método de recuperación registrado o no puedes utilizarlo, comunícate con soporte TI para que revisen tu caso.</p></div></article>
+  </section>
+  <p class="demo-note" style="text-align:center">Este centro de ayuda no consulta cuentas de producción ni modifica servicios de Microsoft.</p>
+</div>
+{% endblock %}
